@@ -11,14 +11,14 @@ body{background:#160f03}
 .g10 a:focus-visible,.g10 button:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
 .g10-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 20px;background:#160f03cc;border-bottom:1px solid #ffffff22}
 .g10-brand{display:flex;align-items:center;gap:12px;font-size:16px}
-.g10-brand img{height:44px;width:34px;object-fit:cover;border-radius:6px;background:#fff}
+.g10-brand img{height:44px;width:34px;object-fit:cover;border-radius:6px;background:transparent}
 .g10-brand span{color:#ffdfa6}
 .g10-top nav{display:flex;gap:6px}
 .g10-top nav a{padding:10px 14px;border-radius:999px;color:#ffdfa6;min-height:20px}
 .g10-top nav a[aria-current=page]{background:#fff;color:var(--ink);font-weight:600}
 .g10 main{max-width:1100px;margin:0 auto;padding:0 20px 40px}
 .g10-hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:36px 0 12px}
-.g10-herologo{width:150px;border-radius:18px;background:#fff;box-shadow:0 10px 40px #0008}
+.g10-herologo{width:150px;border-radius:18px;background:transparent;box-shadow:0 10px 34px #0007}
 .g10-hero>div{flex:1;min-width:260px}
 .g10-eyebrow{color:#fbbf24;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0;font-size:13px}
 .g10 h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:6px 0 10px}
