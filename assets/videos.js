@@ -1,6 +1,6 @@
 (function(){
   var V = {
-    lo1:{code:"MA.1.01",name:"Right-Triangle Trigonometry",intro:{id:"qpf29AIZCAU",t:"LO1 Intro: Right-Triangle Trigonometry"},concepts:[]},
+    lo1:{code:"MA.1.01",name:"Right-Triangle Trigonometry",intro:{id:"qpf29AIZCAU",t:"LO1 Intro: Right-Triangle Trigonometry"},concepts:[{id:"efY2_4DIOmk",t:"LO1 Concept 1: The Six Trigonometric Ratios"},{id:"V6497dBmMQg",t:"LO1 Concept 2: Directed and Co-terminal Angles"},{id:"a_mCNl8c5XA",t:"LO1 Concept 3: The Unit Circle"},{id:"HmQaVuZuSm4",t:"LO1 Concept 4: Related Angles"},{id:"I86jfWwPNSY",t:"LO1 Concept 5: The Sine Law and Cosine Law"},{id:"_HY-IUg0f3k",t:"LO1 Concept 6: Angles of Elevation and Depression"},{id:"CuegSm9RUt8",t:"LO1 Concept 7: Inverses of the Trigonometric Functions"}]},
     lo2:{code:"MA.1.02",name:"Statistics",intro:{id:"xuIL6OMznXo",t:"LO2 Intro: Statistics"},concepts:[]},
     lo3:{code:"MA.1.03",name:"2-D and 3-D Objects",intro:{id:"lx1Aeo4AG0c",t:"LO3 Intro: 2-D and 3-D Objects"},concepts:[]},
     lo4:{code:"MA.1.04",name:"Similarity and Scaling",intro:{id:"EvleJB0_cew",t:"LO4 Intro: Similarity and Scaling"},concepts:[]},
@@ -18,7 +18,7 @@
     var grid=host.querySelector('.g10v-grid');
     var html='';
     if(lo.intro){ html+=card(lo.intro.id,lo.intro.t,'Intro video &middot; start here'); }
-    lo.concepts.forEach(function(c,i){ html+=card(c.id,c.t,'Concept '+(i+1)); });
+    lo.concepts.forEach(function(c,i){ html+=card(c.id,c.t,'Concept video'); });
     if(!html){ host.querySelector('.g10v-sub').textContent='Videos for this LO are being uploaded. The dashboard below is ready.'; }
     grid.innerHTML=html;
   });
