@@ -1,0 +1,57 @@
+/* Grade 10 platform - amber skin.
+   Layout metrics copied from the Grade 11 site (assets/index-DuhGdySP.css) so the
+   two sites read as one family; only the palette and the class prefix change
+   (g11- -> g10-). Grade 11 palette: navy #0b1437 / blue #2a46c8 / gold #ffd166.
+   Grade 10 palette: espresso #160f03 / amber #b45309 / amber-bright #fbbf24. */
+
+html,body,#root{margin:0;min-height:100%}
+body{background:#160f03}
+.g10{--ink:#160f03;--amber:#b45309;--amber-2:#fbbf24;color:#fff;font:15px/1.5 system-ui,sans-serif;min-height:100vh;background:radial-gradient(1200px 500px at 80% -10%,#c2410c 0%,transparent 60%),radial-gradient(900px 500px at -10% 30%,#f59e0b55 0%,transparent 55%),var(--ink)}
+.g10 a{color:inherit;text-decoration:none}
+.g10 a:focus-visible,.g10 button:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.g10-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 20px;background:#160f03cc;border-bottom:1px solid #ffffff22}
+.g10-brand{display:flex;align-items:center;gap:12px;font-size:16px}
+.g10-brand img{height:44px;width:34px;object-fit:cover;border-radius:6px;background:#fff}
+.g10-brand span{color:#ffdfa6}
+.g10-top nav{display:flex;gap:6px}
+.g10-top nav a{padding:10px 14px;border-radius:999px;color:#ffdfa6;min-height:20px}
+.g10-top nav a[aria-current=page]{background:#fff;color:var(--ink);font-weight:600}
+.g10 main{max-width:1100px;margin:0 auto;padding:0 20px 40px}
+.g10-hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px;padding:36px 0 12px}
+.g10-herologo{width:150px;border-radius:18px;background:#fff;box-shadow:0 10px 40px #0008}
+.g10-hero>div{flex:1;min-width:260px}
+.g10-eyebrow{color:#fbbf24;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0;font-size:13px}
+.g10 h1{font-size:clamp(28px,6vw,48px);line-height:1.1;margin:6px 0 10px}
+.g10-lead{font-size:17px;color:#ffeccc;max-width:560px;margin:0 0 16px}
+.g10-stats{display:flex;flex-wrap:wrap;gap:10px}
+.g10-stats span{background:#ffffff1a;border:1px solid #ffffff30;padding:8px 14px;border-radius:999px}
+.g10-stats b{color:#fbbf24;font-size:18px}
+.g10-h2{font-size:24px;margin:32px 0 14px}
+.g10-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.g10-card{position:relative;display:block;padding:18px;border-radius:18px;background:linear-gradient(160deg,var(--c),#160f03 135%);border:1px solid #ffffff30;box-shadow:0 8px 24px #0006;transition:transform .15s}
+.g10-card:hover{transform:translateY(-3px)}
+.g10-card h3{margin:10px 0 4px;font-size:20px}
+.g10-card p{margin:0 0 14px;color:#fffd}
+.g10-tag{display:inline-block;background:#ffffff2e;border:1px solid #ffffff55;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.g10-meta{font-size:13px;color:#fff;font-weight:600}
+.g10-soon{background:#ffffff14;border:1px dashed #ffffff55;padding:20px;border-radius:14px}
+.g10-soon b{display:block;font-size:17px;margin-bottom:4px}
+.g10-soon p{margin:0;color:#ffeccc}
+.g10-foot{text-align:center;padding:24px 20px 34px;color:#d8b98a;border-top:1px solid #ffffff1f}
+.g10-foot a{color:#fbbf24!important}
+
+/* ---- LO dashboard shell (dash/<file>.html) ---- */
+.g10-dtop{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#160f03cc;border-bottom:1px solid #ffffff22;font-size:14px}
+.g10-dtop b{font-size:15px}
+.g10-dtop span{color:#ffdfa6}
+.g10-dmain{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.g10-dhero{padding:26px;border-radius:22px;background:linear-gradient(135deg,var(--c,#b45309),#160f03 130%);border:1px solid #ffffff33}
+.g10-dhero .g10-tag{background:#fbbf24;color:#160f03;border-color:#fbbf24}
+.g10-dhero h1{margin:12px 0 6px;font-size:clamp(26px,7vw,40px);line-height:1.1}
+.g10-dhero p{margin:0;color:#ffffffe6;font-size:16px}
+.g10-dpanel{margin-top:18px;padding:22px;border-radius:18px;background:#ffffff10;border:1px solid #ffffff26}
+.g10-dpanel h2{font-size:19px;margin:0 0 8px}
+.g10-dpanel p{margin:0;color:#ffeccc}
+.g10-dnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.g10-dnav a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff30;font-weight:600}
+.g10-dnav a.is-primary{background:#fbbf24;color:#160f03;border-color:#fbbf24}
