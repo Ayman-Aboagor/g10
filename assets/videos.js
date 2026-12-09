@@ -1,11 +1,11 @@
 (function(){
   var V = {
     lo1:{code:"MA.1.01",name:"Right-Triangle Trigonometry",intro:{id:"qpf29AIZCAU",t:"LO1 Intro: Right-Triangle Trigonometry"},concepts:[{id:"efY2_4DIOmk",t:"LO1 Concept 1: The Six Trigonometric Ratios"},{id:"V6497dBmMQg",t:"LO1 Concept 2: Directed and Co-terminal Angles"},{id:"a_mCNl8c5XA",t:"LO1 Concept 3: The Unit Circle"},{id:"HmQaVuZuSm4",t:"LO1 Concept 4: Related Angles"},{id:"I86jfWwPNSY",t:"LO1 Concept 5: The Sine Law and Cosine Law"},{id:"_HY-IUg0f3k",t:"LO1 Concept 6: Angles of Elevation and Depression"},{id:"CuegSm9RUt8",t:"LO1 Concept 7: Inverses of the Trigonometric Functions"}]},
-    lo2:{code:"MA.1.02",name:"Statistics",intro:{id:"xuIL6OMznXo",t:"LO2 Intro: Statistics"},concepts:[]},
+    lo2:{code:"MA.1.02",name:"Statistics",intro:{id:"xuIL6OMznXo",t:"LO2 Intro: Statistics"},concepts:[{id:"DmBGBKFeNHM",t:"LO2 Concept 1: What Statistics Describes"},{id:"6Vacf6R6rI8",t:"LO2 Concept 2: Mean, Median and Mode"},{id:"qI-36y_a-lc",t:"LO2 Concept 3: Range and Standard Deviation"},{id:"7fJ9bW6OPcg",t:"LO2 Concept 4: Tables, Stem-and-Leaf and Histograms"},{id:"fVFWVb7twPM",t:"LO2 Concept 5: Quartiles, IQR and Box Plots"},{id:"wJmA0Z8Gzlg",t:"LO2 Concept 6: Shapes of Distributions"},{id:"BPmipp43LSw",t:"LO2 Concept 7: Scatter Plots, Correlation and Line of Best Fit"}]},
     lo3:{code:"MA.1.03",name:"2-D and 3-D Objects",intro:{id:"lx1Aeo4AG0c",t:"LO3 Intro: 2-D and 3-D Objects"},concepts:[]},
     lo4:{code:"MA.1.04",name:"Similarity and Scaling",intro:{id:"EvleJB0_cew",t:"LO4 Intro: Similarity and Scaling"},concepts:[]},
-    lo5:{code:"MA.1.05",name:"Volume",intro:null,concepts:[]},
-    lo6:{code:"MA.1.06",name:"Linear, Piecewise and Step Functions",intro:null,concepts:[]}
+    lo5:{code:"MA.1.05",name:"Volume",intro:{id:"s7QAp6n4InE",t:"LO5 Intro: Volume"},concepts:[]},
+    lo6:{code:"MA.1.06",name:"Linear, Piecewise and Step Functions",intro:{id:"VfKdScf7o0M",t:"LO6 Intro: Functions"},concepts:[]}
   };
   window.G10_VIDEOS = V;
   function card(id,title,label){
