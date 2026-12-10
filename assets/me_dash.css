@@ -20,7 +20,7 @@
 #me-dash .md-clar{background:#2d2109;border:1px dashed #f59e0b66}
 #me-dash .md-formula{background:#160f03;border:1px solid #f59e0b40;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px;color:#ffe6a8;overflow-x:auto}
 #me-dash .md-lab{margin:0 0 12px}
-#me-dash canvas{display:block;width:100%;max-width:520px;height:auto;background:#160f03;border:1px solid #f59e0b40;border-radius:12px}
+#me-dash canvas{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:520/300;min-height:120px;background:#160f03;border:1px solid #f59e0b40;border-radius:12px}
 #me-dash .md-ctl{display:grid;gap:8px;margin:10px 0 0}
 #me-dash .md-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:13.5px;color:#f6e7cd}
 #me-dash input[type=range]{width:100%;accent-color:#fbbf24}
