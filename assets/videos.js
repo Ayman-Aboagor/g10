@@ -1,6 +1,6 @@
 (function(){
   var V = {
-    lo1:{code:"MA.1.01",name:"Right-Triangle Trigonometry",intro:{id:"qpf29AIZCAU",t:"LO1 Intro: Right-Triangle Trigonometry"},concepts:[{id:"efY2_4DIOmk",t:"LO1 Concept 1: The Six Trigonometric Ratios"},{id:"V6497dBmMQg",t:"LO1 Concept 2: Directed and Co-terminal Angles"},{id:"a_mCNl8c5XA",t:"LO1 Concept 3: The Unit Circle"},{id:"HmQaVuZuSm4",t:"LO1 Concept 4: Related Angles"},{id:"I86jfWwPNSY",t:"LO1 Concept 5: The Sine Law and Cosine Law"},{id:"_HY-IUg0f3k",t:"LO1 Concept 6: Angles of Elevation and Depression"},{id:"CuegSm9RUt8",t:"LO1 Concept 7: Inverses of the Trigonometric Functions"}]},
+    lo1:{code:"MA.1.01",name:"Right-Triangle Trigonometry",intro:{id:"qpf29AIZCAU",t:"LO1 Intro: Right-Triangle Trigonometry"},concepts:[{id:"efY2_4DIOmk",t:"LO1 Concept 1: The Six Trigonometric Ratios"},{id:"V6497dBmMQg",t:"LO1 Concept 2: Directed and Co-terminal Angles"},{id:"a_mCNl8c5XA",t:"LO1 Concept 3: The Unit Circle"},{id:"HmQaVuZuSm4",t:"LO1 Concept 4: Related Angles"},{id:"I86jfWwPNSY",t:"LO1 Concept 5: The Sine Law and Cosine Law"},{id:"_HY-IUg0f3k",t:"LO1 Concept 6: Angles of Elevation and Depression"},{id:"CuegSm9RUt8",file:"assets/video/lo1-c7-inverse-trig.mp4",t:"LO1 Concept 7: Inverses of the Trigonometric Functions"}]},
     lo2:{code:"MA.1.02",name:"Statistics",intro:{id:"xuIL6OMznXo",t:"LO2 Intro: Statistics"},concepts:[{id:"DmBGBKFeNHM",t:"LO2 Concept 1: What Statistics Describes"},{id:"6Vacf6R6rI8",t:"LO2 Concept 2: Mean, Median and Mode"},{id:"qI-36y_a-lc",t:"LO2 Concept 3: Range and Standard Deviation"},{id:"7fJ9bW6OPcg",t:"LO2 Concept 4: Tables, Stem-and-Leaf and Histograms"},{id:"fVFWVb7twPM",t:"LO2 Concept 5: Quartiles, IQR and Box Plots"},{id:"wJmA0Z8Gzlg",t:"LO2 Concept 6: Shapes of Distributions"},{id:"BPmipp43LSw",t:"LO2 Concept 7: Scatter Plots, Correlation and Line of Best Fit"}]},
     lo3:{code:"MA.1.03",name:"2-D and 3-D Objects",intro:{id:"lx1Aeo4AG0c",t:"LO3 Intro: 2-D and 3-D Objects"},concepts:[{id:"iaSCozLhONw",t:"LO3 Concept 1: Solids and Polyhedra"},{id:"jv44wGIPP_8",t:"LO3 Concept 2: Prisms and Pyramids"},{id:"0lU0VHpZTYw",t:"LO3 Concept 3: Cylinders, Cones and Spheres"},{id:"F16TXdTy2o0",t:"LO3 Concept 4: Solids of Revolution"},{id:"aAzwakRnocA",t:"LO3 Concept 5: Nets"},{id:"W2iN3kdyXs4",t:"LO3 Concept 6: Cross Sections"},{id:"Ldr6ch-sPB8",t:"LO3 Concept 7: Views"}]},
     lo4:{code:"MA.1.04",name:"Similarity and Scaling",intro:{id:"EvleJB0_cew",t:"LO4 Intro: Similarity and Scaling"},concepts:[{id:"usden6imQhE",t:"LO4 Concept 1: Similar Polygons and the Scale Factor"},{id:"1pYWALVn1xQ",t:"LO4 Concept 2: Reduction and Magnification"},{id:"wwTKZu1th-0",t:"LO4 Concept 3: Similar Triangles: AA, SSS, SAS"},{id:"lIzF2yzspSU",t:"LO4 Concept 4: Parallel Lines and Proportional Parts"},{id:"vVI0N-DSzwo",t:"LO4 Concept 5: The Angle Bisector Theorem"},{id:"sxCZBW96aN8",t:"LO4 Concept 6: Areas of Similar Figures"},{id:"iQstIf9paS4",t:"LO4 Concept 7: Volumes of Similar Solids"}]},
@@ -8,21 +8,23 @@
     lo6:{code:"MA.1.06",name:"Linear, Piecewise and Step Functions",intro:{id:"VfKdScf7o0M",t:"LO6 Intro: Functions"},concepts:[{id:"sntLhiXgirU",t:"LO6 Concept 1: Linear functions"},{id:"ezHk2bFZ6LI",t:"LO6 Concept 2: Translating a linear function"},{id:"QbGX7zx0qEg",t:"LO6 Concept 3: Direct and inverse variation"},{id:"otvAcXzYGdI",t:"LO6 Concept 4: Absolute value functions"},{id:"yH5amQElquI",t:"LO6 Concept 5: Piecewise functions"},{id:"dXhrRjtGP3k",t:"LO6 Concept 6: Step functions"},{id:"gGa8PkHivYA",t:"LO6 Concept 7: Composition and inverse of functions"},{id:"OMV7wbFV9Dk",t:"LO6 Concept 8: Modelling data with a line"}]},
     me1:{code:"ME.1.01",name:"Kinematics",intro:{id:"8OvIk4xbbGs",t:"ME.1.01 Intro: Kinematics"},concepts:[{id:"JqZvWWKLug0",t:"ME.1.01 Concept A: Position/Time Graphs"},{id:"kySirkGp2d4",t:"ME.1.01 Concept B: Velocity/Time Graphs"},{id:"fetr2XjFXbU",t:"ME.1.01 Concept C: Acceleration/Time Graphs"},{id:"O2TFHz6UQtQ",t:"ME.1.01 Concept D: Relative Velocity"},{id:"FVYVLd4_EJI",t:"ME.1.01 Concept E: Instantaneous Velocity"},{id:"p69Zrkm3yME",t:"ME.1.01 Concept F: Average Velocity"},{id:"iKyUfiVUdJw",t:"ME.1.01 Concept G: Frames of Reference"}]},
     me2:{code:"ME.1.02",name:"Kinematic Equations",intro:{id:"Pdxj-41juvc",t:"ME.1.02 Intro: Kinematic Equations"},concepts:[{id:"VCeTMGLp8GE",t:"ME.1.02 Concept A: Area Under a v-t Curve"},{id:"xyqQcuueU9U",t:"ME.1.02 Concept B: Using the Kinematic Equations"},{id:"nAC9VZ-3HK4",t:"ME.1.02 Concept C: Free Fall"}]},
-    me3:{code:"ME.1.03",name:"Reference Frames and Relative Velocity",intro:{id:"eB8HT3DVsQc",t:"ME.1.03 Intro: Reference Frames and Relative Velocity"},concepts:[{id:"n5jcT6wwRC8",t:"ME.1.03 Concept A: Reference Frame"},{id:"DkIsAhbOHmc",t:"ME.1.03 Concept B: Reference Object"},{id:"_qDddrEbTrI",t:"ME.1.03 Concept C: Velocity as a Signed Quantity"},{id:"9Dn6_9dzfes",t:"ME.1.03 Concept D: Difference of Velocities"}]},
+    me3:{code:"ME.1.03",name:"Reference Frames and Relative Velocity",intro:{id:"eB8HT3DVsQc",t:"ME.1.03 Intro: Reference Frames and Relative Velocity"},concepts:[{id:"n5jcT6wwRC8",t:"ME.1.03 Concept A: Reference Frame"},{id:"DkIsAhbOHmc",t:"ME.1.03 Concept B: Reference Object"},{id:"_qDddrEbTrI",t:"ME.1.03 Concept C: Velocity as a Signed Quantity"},{id:"9Dn6_9dzfes",t:"ME.1.03 Concept D: Difference of Velocities"},{file:"assets/video/me103-skillb-collision.mp4",t:"ME.1.03 Skill B: Relative Velocity in a 1-D Collision"}]},
     me4:{code:"ME.1.04",name:"Vectors and 2-D Kinematics",intro:{id:"sOuebwFHjJY",t:"ME.1.04 Intro: Vectors and 2-D Kinematics"},concepts:[{id:"VkwTPQaEqkU",t:"ME.1.04 Concept A: Vector and Scalar Quantities"},{id:"HfEnNpktuDI",t:"ME.1.04 Concept B: Rectangular Coordinates"},{id:"n2S6SRca-98",t:"ME.1.04 Concept C: Polar Coordinates"},{id:"tycOlO7QYpo",t:"ME.1.04 Concept D: Engineering i,j,k Notation"},{id:"_gdlFBcMm-M",t:"ME.1.04 Concept E: Physical Diagrams"},{id:"coblEd9IG_0",t:"ME.1.04 Concept F: Position Vectors"},{id:"vC837uV8d7E",t:"ME.1.04 Concept G: Resultant of Two Vectors"},{id:"h2kfwW7lDXA",t:"ME.1.04 Concept H: Relative Velocity in 2-D"}]}
   };
   window.G10_VIDEOS = V;
-  function card(id,title,label){
-    return '<a class="g10v-card" href="https://youtu.be/'+id+'" target="_blank" rel="noopener">'+
-      '<span class="g10v-play">&#9654;</span><span><b>'+title+'</b><small>'+label+'</small></span></a>';
+  /* a card points at a youtu.be id, or at a local file when the video has no working upload */
+  function card(v,label){
+    var href = v.file ? '../'+v.file : 'https://youtu.be/'+v.id;
+    return '<a class="g10v-card" href="'+href+'" target="_blank" rel="noopener">'+
+      '<span class="g10v-play">&#9654;</span><span><b>'+v.t+'</b><small>'+label+'</small></span></a>';
   }
   document.addEventListener('DOMContentLoaded',function(){
     var host=document.getElementById('g10v'); if(!host) return;
     var lo=V[host.getAttribute('data-lo')]; if(!lo) return;
     var grid=host.querySelector('.g10v-grid');
     var html='';
-    if(lo.intro){ html+=card(lo.intro.id,lo.intro.t,'Intro video &middot; start here'); }
-    lo.concepts.forEach(function(c,i){ html+=card(c.id,c.t,'Concept video'); });
+    if(lo.intro){ html+=card(lo.intro,'Intro video &middot; start here'); }
+    lo.concepts.forEach(function(c,i){ html+=card(c,'Concept video'); });
     if(!html){ host.querySelector('.g10v-sub').textContent='Videos for this LO are being uploaded. The dashboard below is ready.'; }
     grid.innerHTML=html;
   });

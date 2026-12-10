@@ -44,7 +44,17 @@ concepts:[
        {q:"Two cars close on each other at 12 m/s and 8 m/s along the same line. What is their speed of approach?",o:["20 m/s","4 m/s","96 m/s","10 m/s"],a:0,e:"Opposite directions: the size of the difference of the signed velocities is 12 + 8 = 20 m/s."},
        {q:"A cyclist at 6 m/s and a walker at 2 m/s move the same way. What is the velocity of the cyclist relative to the walker?",o:["4 m/s forward","8 m/s forward","3 m/s forward","4 m/s backward"],a:0,e:"Same direction, so subtract: 6 minus 2 is 4 m/s forward."},
        {q:"Two trolleys meet head on, each at 2 m/s, and after an elastic collision each moves away at 2 m/s. What is their speed of separation?",o:["4 m/s","2 m/s","0 m/s","8 m/s"],a:0,e:"They move apart in opposite directions, so the difference of the signed velocities has size 2 + 2 = 4 m/s, the same as the approach speed."}]}
-/* Skill B collision item goes here as a fifth concept, once its content arrives. */
+
+,{name:"Relative velocity in a 1-D collision",
+ clar:["A collision is the same subtraction done twice: once with the velocities before the impact, once with the velocities after it. Choose one positive direction for both instants, write every velocity with its sign, and subtract.",
+       "Keep the signed relative velocity apart from the speed of approach. Before the impact the two bodies close in at |u<sub>1</sub> &minus; u<sub>2</sub>|; after it they separate at |v<sub>2</sub> &minus; v<sub>1</sub>|. The signed difference keeps its direction, and the approach and separation speeds are its size.",
+       "In a perfectly elastic collision the relative velocity keeps its size and swaps its sense: u<sub>1</sub> &minus; u<sub>2</sub> = v<sub>2</sub> &minus; v<sub>1</sub>. Approach speed equals separation speed in that case only. When the collision loses kinetic energy the bodies separate more slowly, and this relation no longer holds.",
+       "Two checks worth doing. Equal masses in an elastic head-on collision simply swap their velocities. A negative answer is not an error: it means that body moves the other way on the axis you chose."],
+ formula:"u<sub>1</sub> &minus; u<sub>2</sub> = v<sub>2</sub> &minus; v<sub>1</sub> &nbsp;&nbsp; approach = separation",
+ quiz:[{q:"Two balls move on the same line. u<sub>1</sub> = 5 m/s to the right and u<sub>2</sub> = 3 m/s to the left. What is their speed of approach?",o:["8 m/s","2 m/s","5 m/s","3 m/s"],a:0,e:"Take right as positive: u<sub>1</sub> = +5 and u<sub>2</sub> = &minus;3. They close in at |5 &minus; (&minus;3)| = 8 m/s."},
+       {q:"In an elastic collision with u<sub>1</sub> = 5 m/s and u<sub>2</sub> = &minus;3 m/s, the second ball leaves at v<sub>2</sub> = +6 m/s. What is v<sub>1</sub>?",o:["&minus;2 m/s","+2 m/s","+4 m/s","&minus;8 m/s"],a:0,e:"u<sub>1</sub> &minus; u<sub>2</sub> = v<sub>2</sub> &minus; v<sub>1</sub> gives 5 &minus; (&minus;3) = 6 &minus; v<sub>1</sub>, so v<sub>1</sub> = &minus;2 m/s: the first ball leaves at 2 m/s to the left."},
+       {q:"The velocity of B relative to A after the collision is &minus;8 m/s. What is the speed of separation?",o:["8 m/s","&minus;8 m/s","0 m/s","16 m/s"],a:0,e:"Speed is the size of the signed velocity, so the separation speed is 8 m/s. The minus sign only says B moves against the positive axis."},
+       {q:"Two balls of equal mass collide elastically head on. What happens to their velocities?",o:["They swap over","Both stop","Both keep their velocities","Both double"],a:0,e:"With equal masses an elastic bounce swaps the velocities, and the approach speed still equals the separation speed."}]}
 ],
 cheat:[["Relative velocity","v<sub>A rel B</sub> = v<sub>A</sub> &minus; v<sub>B</sub>"],
        ["Same direction","subtract the velocities"],
