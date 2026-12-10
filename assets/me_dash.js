@@ -12,7 +12,7 @@ function build(key){
   var host=document.getElementById('me-dash'); if(!host) return;
   host.innerHTML='';
   var head=el('div','md-head');
-  head.appendChild(el('div','', '<h2>Dashboard &middot; '+esc(D.code)+' '+mh(D.title)+'</h2><p class="md-sub">'+mh(D.lead)+'</p>'));
+  head.appendChild(el('div','', '<h2>Dashboard <span class="md-code">'+esc(D.code)+'</span></h2><p class="md-sub">'+mh(D.lead)+'</p>'));
   host.appendChild(head);
   var chips=el('div','md-chips');
   chips.setAttribute('role','tablist');
