@@ -46,6 +46,9 @@ concepts:[
        {q:"Two trolleys meet head on, each at 2 m/s, and after an elastic collision each moves away at 2 m/s. What is their speed of separation?",o:["4 m/s","2 m/s","0 m/s","8 m/s"],a:0,e:"They move apart in opposite directions, so the difference of the signed velocities has size 2 + 2 = 4 m/s, the same as the approach speed."}]}
 
 ,{name:"Relative velocity in a 1-D collision",
+ quote:[{t:"If there is no loss of kinetic energy of the system during collision, it is called an elastic collision.",src:"Collision.pdf, slide 2"},
+        {t:"Thus velocity of m<sub>1</sub> w.r.t. m<sub>2</sub> before collision = velocity of m<sub>2</sub> w.r.t. m<sub>1</sub> after collision.",html:true,src:"Collision.pdf, slide 6"},
+        {t:"Hence when two bodies of equal masses collide elastically, their velocities get exchanged.",src:"Collision.pdf, slide 8"}],
  clar:["A collision is the same subtraction done twice: once with the velocities before the impact, once with the velocities after it. Choose one positive direction for both instants, write every velocity with its sign, and subtract.",
        "Keep the signed relative velocity apart from the speed of approach. Before the impact the two bodies close in at |u<sub>1</sub> &minus; u<sub>2</sub>|; after it they separate at |v<sub>2</sub> &minus; v<sub>1</sub>|. The signed difference keeps its direction, and the approach and separation speeds are its size.",
        "In a perfectly elastic collision the relative velocity keeps its size and swaps its sense: u<sub>1</sub> &minus; u<sub>2</sub> = v<sub>2</sub> &minus; v<sub>1</sub>. Approach speed equals separation speed in that case only. When the collision loses kinetic energy the bodies separate more slowly, and this relation no longer holds.",
