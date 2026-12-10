@@ -1,0 +1,9 @@
+/* Mechanics on the Math template: only the pieces the Math CSS does not already style. */
+.readout .row{display:flex;justify-content:space-between;gap:12px;background:#fff;border:2px solid #F6E3BC;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;color:#3A2A10;line-height:1.35}
+.readout .row span{flex:1 1 auto;min-width:0}
+.readout .row b{color:#7A4E00;font-variant-numeric:tabular-nums;text-align:right;flex:0 1 48%;max-width:48%}
+.card:not(.his)>.tag{background:#F2A900;color:#2A1B00}
+.card .hsrc{font-size:12px;color:#8A6A33;margin-top:2px}
+.labtop canvas{min-height:140px}
+.eq.eqw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-weight:400}
+.eq.eqw .katex{font-size:1.05em}
