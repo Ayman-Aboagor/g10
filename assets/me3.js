@@ -1,0 +1,57 @@
+window.ME_DASH=window.ME_DASH||{};
+window.ME_DASH.me3={
+code:"ME.1.03", title:"Reference Frames and Relative Velocity",
+lead:"Choosing a frame, naming the reference object, reading velocity as a signed quantity, and subtracting velocities to find the velocity of one body relative to another.",
+concepts:[
+{name:"Reference frame",
+ quote:[{t:"The answer is 0 if the reference frame of the watcher is the floor or the house and it is 900 miles/hour if it is the earth .",src:"Reference frame and relative velocity in one dimension.pptx, slide 4"},
+        {t:"The velocity magnitude changes according to the frame of reference and the watcher summary",src:"Reference frame and relative velocity in one dimension.pptx, slide 9"}],
+ clar:["A frame of reference is the observer you measure from, together with the axes attached to that observer. Anything at rest in the frame has zero velocity in it, even when it is moving fast past something else.",
+       "A velocity without a stated frame is incomplete. Say whose measurement it is: the passenger's, the platform's, or the ground's."],
+ formula:"v in a new frame = v in the old frame &minus; velocity of the new frame",
+ quiz:[{q:"A ball is dropped inside a train moving at 30 m/s. How does it move in the train's frame?",o:["It falls straight down","It moves forward at 30 m/s while falling","It moves backward at 30 m/s","It floats"],a:0,e:"In the train's frame the train is at rest, so the ball only falls. In the ground frame it also moves forward at 30 m/s."},
+       {q:"Two observers report different velocities for the same cyclist. What is the reason?",o:["They measure from different frames","One of them is wrong","Velocity depends on the cyclist's mass","Velocity is random"],a:0,e:"Each observer measures from their own frame, and a change of frame changes the velocity."}]},
+
+{name:"Reference object",
+ quote:[{t:"Position The object's position is its location with respect to a chosen reference point. Consider the point to be the origin of a coordinate system.",src:"session 1.pptx, slide 3"}],
+ clar:["The reference object is the thing you measure from. You take it as the origin, mark a positive direction, and give every position and velocity relative to it.",
+       "Changing the reference object changes the numbers, not the motion: the same car is at +40 km from one town and at -20 km from the next one along the road."],
+ formula:"position is measured from the reference object, taken as x = 0",
+ quiz:[{q:"A reference object in a measurement of position is",o:["the point you measure from, taken as the origin","the fastest object in the scene","always the ground","the object with the largest mass"],a:0,e:"The reference object is the origin of the coordinates you measure with."},
+       {q:"A shop is 300 m east of a school and 100 m west of a park. Measured from the park, the school is",o:["400 m west","300 m east","200 m east","100 m west"],a:0,e:"Park to shop is 100 m east, and the school is a further 300 m east of the shop, so the school is 400 m west of the park."}]},
+
+{name:"Velocity as a signed quantity",
+ quote:[{t:"If both objects are moving in opposite directions the relative velocity for each one is the sum for both velocities . If both objects are moving in the same direction the relative velocity for each one is the difference between the two velocities .",src:"Reference frame and relative velocity in one dimension.pptx, slide 6"}],
+ clar:["Velocity carries a sign as well as a size. Choose the positive direction once, then a velocity against it is negative, and adding and subtracting signed numbers does the rest.",
+       "Speed is the size alone and is never negative. Two objects can have the same speed and opposite velocities."],
+ formula:"v is positive along the chosen axis, negative against it &nbsp;&nbsp; speed = |v|",
+ quiz:[{q:"Along an axis where east is positive, a car has velocity -15 m/s. What is its speed?",o:["15 m/s","-15 m/s","0 m/s","30 m/s"],a:0,e:"Speed is the size of the velocity, so it is 15 m/s. The minus sign only says the car moves west."},
+       {q:"Car A moves east at 20 m/s and car B moves west at 20 m/s. Which is true?",o:["Same speed, opposite velocities","Same velocity, opposite speeds","Different speeds and different velocities","Same speed and same velocity"],a:0,e:"Both have speed 20 m/s, but the signs differ because the directions differ."}]},
+
+{name:"Difference of velocities",
+ quote:[{t:"Relative velocity : is the velocity of a body at motion relative to a watcher at motion or at rest",src:"Reference frame and relative velocity in one dimension.pptx, slide 5"},
+        {t:"Notice that Car A and Car B both measure the other car travelling at the same speed.",src:"Reference frame and relative velocity in one dimension.pptx, slide 8"}],
+ clar:["Subtract as signed numbers in one frame: the velocity of A relative to B is v<sub>A</sub> minus v<sub>B</sub>. The same-direction case and the opposite-direction case then both come out of the same subtraction.",
+       "Keep two different quantities apart. The signed relative velocity is v<sub>A</sub> minus v<sub>B</sub>. The speed of approach while two bodies close in is the size of that difference, and the speed of separation after they pass is the size of it again, as long as each velocity stays constant.",
+       "Equal approach and separation speeds are not a general rule for collisions: they hold in the elastic worked example, and a collision that loses kinetic energy separates more slowly. Collisions are treated as their own topic."],
+ formula:"v<sub>A rel B</sub> = v<sub>A</sub> &minus; v<sub>B</sub> &nbsp;&nbsp; speed of approach = |v<sub>A</sub> &minus; v<sub>B</sub>|",
+ lab:{id:"relvel",intro:"Drag the two speeds and switch the direction of B. The readout gives the velocity of each car relative to the other.",
+      alt:"two velocity arrows in one dimension with the relative velocity readout",
+      sliders:[{k:"vA",label:"velocity of A",min:0,max:30,step:1,value:20,unit:" m/s"},
+               {k:"vB",label:"velocity of B",min:0,max:30,step:1,value:12,unit:" m/s"}],
+      toggle:{label:"direction of B",max:1}},
+ quiz:[{q:"Car A moves at 60 km/h right and car B at 80 km/h left. What is the velocity of A relative to B?",o:["140 km/h right","20 km/h right","20 km/h left","140 km/h left"],a:0,e:"Take right as positive: 60 minus (-80) is 140 km/h, so 140 km/h right."},
+       {q:"Two cars close on each other at 12 m/s and 8 m/s along the same line. What is their speed of approach?",o:["20 m/s","4 m/s","96 m/s","10 m/s"],a:0,e:"Opposite directions: the size of the difference of the signed velocities is 12 + 8 = 20 m/s."},
+       {q:"A cyclist at 6 m/s and a walker at 2 m/s move the same way. What is the velocity of the cyclist relative to the walker?",o:["4 m/s forward","8 m/s forward","3 m/s forward","4 m/s backward"],a:0,e:"Same direction, so subtract: 6 minus 2 is 4 m/s forward."},
+       {q:"Two trolleys meet head on, each at 2 m/s, and after an elastic collision each moves away at 2 m/s. What is their speed of separation?",o:["4 m/s","2 m/s","0 m/s","8 m/s"],a:0,e:"They move apart in opposite directions, so the difference of the signed velocities has size 2 + 2 = 4 m/s, the same as the approach speed."}]}
+/* Skill B collision item goes here as a fifth concept, once its content arrives. */
+],
+cheat:[["Relative velocity","v<sub>A rel B</sub> = v<sub>A</sub> &minus; v<sub>B</sub>"],
+       ["Same direction","subtract the velocities"],
+       ["Opposite directions","add the sizes"],
+       ["Sign of v","gives the direction on the axis"],
+       ["Speed","size only, never negative"],
+       ["Speed of approach","|v<sub>A</sub> &minus; v<sub>B</sub>| while closing"],
+       ["After an elastic collision","separation speed = approach speed"],
+       ["Every velocity","state the frame it is measured in"]]
+};

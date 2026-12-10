@@ -4,13 +4,15 @@ var G=9.8;
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
 function f(v,n){n=(n===undefined)?2:n;if(!isFinite(v))return '-';var s=v.toFixed(n);return s.replace(/\.?0+$/,'')||'0';}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+/* mh: content authored in this repo, markup allowed (entities, <sub>, <sup>) */
+function mh(s){return String(s);}
 
 function build(key){
   var D=window.ME_DASH&&window.ME_DASH[key]; if(!D) return;
   var host=document.getElementById('me-dash'); if(!host) return;
   host.innerHTML='';
   var head=el('div','md-head');
-  head.appendChild(el('div','', '<h2>Dashboard &middot; '+esc(D.code)+' '+esc(D.title)+'</h2><p class="md-sub">'+esc(D.lead)+'</p>'));
+  head.appendChild(el('div','', '<h2>Dashboard &middot; '+esc(D.code)+' '+mh(D.title)+'</h2><p class="md-sub">'+mh(D.lead)+'</p>'));
   host.appendChild(head);
   var chips=el('div','md-chips');
   chips.setAttribute('role','tablist');
@@ -18,7 +20,7 @@ function build(key){
   var wrap=el('div','md-panels');
   host.appendChild(wrap);
   D.concepts.forEach(function(c,i){
-    var b=el('button','',(i+1)+'. '+esc(c.name));
+    var b=el('button','',(i+1)+'. '+mh(c.name));
     b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',i===0?'true':'false');
     b.onclick=function(){
       [].forEach.call(chips.children,function(x){x.setAttribute('aria-selected','false');});
@@ -41,7 +43,7 @@ function build(key){
 
 function conceptCard(c){
   var card=el('div','md-card');
-  card.appendChild(el('h3','',esc(c.name)));
+  card.appendChild(el('h3','',mh(c.name)));
   (c.quote||[]).forEach(function(q){
     var d=el('div','md-quote','<p>'+esc(q.t)+'</p>'+(q.src?'<span class="md-src">'+esc(q.src)+'</span>':''));
     card.appendChild(d);
@@ -57,8 +59,9 @@ function conceptCard(c){
 function labCard(L){
   var card=el('div','md-card md-lab');
   card.appendChild(el('h3','','Interactive lab'));
-  if(L.intro) card.appendChild(el('p','',esc(L.intro)));
+  if(L.intro) card.appendChild(el('p','',mh(L.intro)));
   var cv=el('canvas'); cv.width=520; cv.height=300; cv.id='cv-'+L.id; cv.setAttribute('aria-label',L.alt||'interactive graph');
+  if(L.mode) cv.dataset.mode=L.mode;
   card.appendChild(cv);
   var ctl=el('div','md-ctl'); card.appendChild(ctl);
   (L.sliders||[]).forEach(function(s){
@@ -85,23 +88,23 @@ function quizCard(items){
   card.appendChild(el('h3','','Practice'));
   items.forEach(function(q,qi){
     var box=el('div','md-q');
-    box.appendChild(el('p','',esc(q.q)));
+    box.appendChild(el('p','',mh(q.q)));
     q.o.forEach(function(opt,oi){
-      var b=el('button','md-o',esc(opt)); b.type='button';
+      var b=el('button','md-o',mh(opt)); b.type='button';
       b.onclick=function(){
         if(box.classList.contains('done'))return;
         box.classList.add('done');
         [].forEach.call(box.querySelectorAll('.md-o'),function(x,xi){
           if(xi===q.a)x.classList.add('right'); else if(xi===oi)x.classList.add('wrong');
         });
-        var ex=box.querySelector('.md-ex'); if(ex) ex.innerHTML='<b>Why:</b> '+esc(q.e);
+        var ex=box.querySelector('.md-ex'); if(ex) ex.innerHTML='<b>Why:</b> '+mh(q.e);
       };
       box.appendChild(b);
     });
     var s=el('button','md-show','Show answer'); s.type='button';
     s.onclick=function(){ box.classList.add('done');
       [].forEach.call(box.querySelectorAll('.md-o'),function(x,xi){ if(xi===q.a)x.classList.add('right'); });
-      var ex=box.querySelector('.md-ex'); if(ex) ex.innerHTML='<b>Why:</b> '+esc(q.e); };
+      var ex=box.querySelector('.md-ex'); if(ex) ex.innerHTML='<b>Why:</b> '+mh(q.e); };
     box.appendChild(s);
     box.appendChild(el('div','md-ex'));
     card.appendChild(box);
@@ -113,7 +116,7 @@ function cheatCard(list){
   var card=el('div','md-card');
   card.appendChild(el('h3','','Cheat sheet'));
   var rd=el('div','md-rd');
-  list.forEach(function(r){ rd.appendChild(el('div','','<span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b>')); });
+  list.forEach(function(r){ rd.appendChild(el('div','','<span>'+mh(r[0])+'</span><b>'+mh(r[1])+'</b>')); });
   card.appendChild(rd);
   return card;
 }
@@ -122,7 +125,11 @@ function cheatCard(list){
 var LABS={};
 function startLabs(host){
   (window.ME_DASH_LABS||[]).forEach(function(fn){});
-  Object.keys(LABS).forEach(function(id){ var e=document.getElementById('cv-'+id); if(e) LABS[id](e); });
+  Object.keys(LABS).forEach(function(id){
+    var e=document.getElementById('cv-'+id); if(!e) return;
+    var w=Math.round(e.clientWidth||520); if(w>0){ e.width=w; e.height=Math.round(w*0.58); }
+    LABS[id](e);
+  });
 }
 function num(id){var e=document.getElementById(id);return e?+e.value:0;}
 function out(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
@@ -139,6 +146,69 @@ function axes(x,W,H,pad){
   x.beginPath();x.moveTo(pad,pad);x.lineTo(pad,H-pad);x.lineTo(W-pad,H-pad);x.stroke();
 }
 function txt(x,s,px,py,col,size){ x.fillStyle=col||'#f6e7cd'; x.font='700 '+(size||15)+'px "Segoe UI",Arial,sans-serif'; x.fillText(s,px,py); }
+
+/* suvat lab: constant acceleration, final velocity and displacement */
+LABS['suvat']=function(cv){
+  var x=cv.getContext('2d'),W=cv.width,H=cv.height,pad=34;
+  function draw(){
+    var u=num('suvat-u'), a=num('suvat-a'), t=num('suvat-t');
+    var v=u+a*t, s=u*t+0.5*a*t*t;
+    var lo=Math.min(0,u,v), hi=Math.max(u,v,1); var span=(hi-lo)||1;
+    axes(x,W,H,pad);
+    function Y(val){ return H-pad-(H-2*pad)*((val-lo)/span); }
+    x.fillStyle='#fbbf2422'; x.beginPath();
+    x.moveTo(pad,Y(u)); x.lineTo(W-pad,Y(v)); x.lineTo(W-pad,Y(0)); x.lineTo(pad,Y(0)); x.closePath(); x.fill();
+    x.strokeStyle='#fbbf24'; x.lineWidth=3; x.beginPath(); x.moveTo(pad,Y(u)); x.lineTo(W-pad,Y(v)); x.stroke();
+    txt(x,'t (s)',W-pad-30,H-pad+18); txt(x,'v (m/s)',pad-30,pad+4);
+    out('out-suvat-u',u+' m/s'); out('out-suvat-a',a+' m/s²'); out('out-suvat-t',t+' s');
+    rows('suvat',[['final velocity, v = u + at',f(v,2)+' m/s'],
+                  ['displacement, s = ut + &frac12;at<sup>2</sup>',f(s,2)+' m'],
+                  ['check with v<sup>2</sup> = u<sup>2</sup> + 2as',f(Math.sqrt(Math.max(u*u+2*a*s,0)),2)+' m/s'],
+                  ['average velocity, &frac12;(u + v)',f((u+v)/2,2)+' m/s']]);
+  }
+  ['suvat-u','suvat-a','suvat-t'].forEach(function(id){ var e=document.getElementById(id); if(e) e.oninput=draw; });
+  draw();
+};
+
+/* free fall lab: gravity fixed at 9.8 m/s² downward, the axis sets the signs */
+LABS['freefall']=function(cv){
+  var x=cv.getContext('2d'),W=cv.width,H=cv.height,pad=30,g=9.8;
+  function draw(){
+    var h=num('freefall-h'), u=num('freefall-u'), upPos=num('freefall-t')===1;
+    var tFall=(u+Math.sqrt(u*u+2*g*h))/g;
+    var vImpact=g*tFall;
+    var top=h+u*u/(2*g);
+    var hMax=Math.max(top,h,1)*1.06;
+    function Y(val){ return H-pad-(H-2*pad)*(val/hMax); }
+    x.clearRect(0,0,W,H); x.fillStyle='#160f03'; x.fillRect(0,0,W,H);
+    /* ground */
+    x.strokeStyle='#f59e0b88'; x.lineWidth=2; x.beginPath(); x.moveTo(pad,H-pad); x.lineTo(W-pad,H-pad); x.stroke();
+    /* guide line of the fall */
+    var gx=Math.round(W*0.5);
+    x.strokeStyle='#f59e0b44'; x.setLineDash([5,6]); x.lineWidth=1;
+    x.beginPath(); x.moveTo(gx,Y(top)); x.lineTo(gx,H-pad); x.stroke(); x.setLineDash([]);
+    /* the object at its starting height, and the top of its flight */
+    x.fillStyle='#fbbf24'; x.beginPath(); x.arc(gx,Y(h),8,0,6.2832); x.fill();
+    if(u>0){ x.strokeStyle='#fbbf2488'; x.lineWidth=1.5; x.beginPath(); x.moveTo(gx-14,Y(top)); x.lineTo(gx+14,Y(top)); x.stroke();
+             txt(x,'highest point '+f(top,1)+' m',gx+20,Y(top)+5,'#c9b48f',13); }
+    /* gravity arrow, always pointing down */
+    var ax=Math.round(W*0.78), y0=Y(top*0.98), y1=Y(top*0.55);
+    x.strokeStyle='#fbbf24'; x.lineWidth=3; x.beginPath(); x.moveTo(ax,y0); x.lineTo(ax,y1); x.stroke();
+    x.beginPath(); x.moveTo(ax-8,y1-11); x.lineTo(ax,y1); x.lineTo(ax+8,y1-11); x.stroke();
+    txt(x,'g = 9.8 m/s\u00b2',ax-30,y1+22,'#fbbf24',14);
+    txt(x,'ground',W-pad-56,H-pad+18,'#c9b48f',13);
+    txt(x,'start height '+h+' m',pad+2,Y(h)-14,'#f6e7cd',13);
+    out('out-freefall-h',h+' m'); out('out-freefall-u',u+' m/s');
+    out('out-freefall-t', upPos?'up positive':'down positive');
+    rows('freefall',[['acceleration', (upPos?'-':'+')+'9.8 m/s\u00b2 ('+(upPos?'up':'down')+' positive)'],
+                     ['time to reach the ground',f(tFall,2)+' s'],
+                     ['impact velocity, with its sign',(upPos?'-':'+')+f(vImpact,2)+' m/s'],
+                     ['highest point above the ground',f(top,2)+' m'],
+                     ['acceleration on the way up', (upPos?'-':'+')+'9.8 m/s\u00b2, unchanged']]);
+  }
+  ['freefall-h','freefall-u','freefall-t'].forEach(function(id){ var e=document.getElementById(id); if(e) e.oninput=draw; });
+  draw();
+};
 
 /* graph lab: x-t slope or v-t area */
 LABS['graph']=function(cv){
@@ -163,10 +233,10 @@ LABS['graph']=function(cv){
       x.strokeStyle='#fbbf24'; x.lineWidth=3; x.beginPath();
       x.moveTo(pad,H-pad-(H-2*pad)*(v0/vMax)); x.lineTo(pad+(W-2*pad)*(t2/tMax),H-pad-(H-2*pad)*((v0+a*t2)/vMax)); x.stroke();
       txt(x,'t (s)',W-pad-30,H-pad+18); txt(x,'v (m/s)',pad-30,pad+4);
-      out('out-graph-t2',t2+' s'); out('out-graph-v0',v0+' m/s'); out('out-graph-a',a+' m/s2');
+      out('out-graph-t2',t2+' s'); out('out-graph-v0',v0+' m/s'); out('out-graph-a',a+' m/s²');
       var vt=v0+a*t2, disp=0.5*(v0+vt)*t2;
       rows('graph',[['final velocity',f(vt,2)+' m/s'],
-                    ['acceleration, the slope',f(a,2)+' m/s2'],
+                    ['acceleration, the slope',f(a,2)+' m/s²'],
                     ['displacement, the area',f(disp,2)+' m'],
                     ['average velocity',f(disp/t2,2)+' m/s']]);
     }
@@ -193,42 +263,67 @@ LABS['relvel']=function(cv){
       txt(x,label,x0+dir*(len+8)-(dir<0?60:0),y+5,col,14);
     }
     arrow(mid-56, vA, '#fbbf24', 'A '+vA+' m/s');
-    arrow(mid+56, same?vB:-vB, '#7dd3fc', 'B '+vB+' m/s');
+    arrow(mid+56, same?vB:-vB, '#fde68a', 'B '+vB+' m/s');
     var rel = same ? vA-vB : vA+vB;
     txt(x,'east is positive',24,24,'#c9b48f',13);
     txt(x, same?'same direction':'opposite directions', W-150, 24, '#c9b48f',13);
     out('out-relvel-vA',vA+' m/s'); out('out-relvel-vB',vB+' m/s'); out('out-relvel-t',same?'same direction':'opposite');
-    rows('relvel',[['velocity of A relative to B',f(rel,1)+' m/s '+(rel>0?'east':'west')],
-                   ['velocity of B relative to A',f(-rel,1)+' m/s '+(rel>0?'west':'east')],
-                   ['rule',same?'subtract the speeds':'add the speeds']]);
+    var dirAB = rel>0?'east':(rel<0?'west':'');
+    rows('relvel',[['velocity of A relative to B', Math.abs(rel)<0.05?'zero':f(Math.abs(rel),1)+' m/s '+dirAB],
+                   ['velocity of B relative to A', Math.abs(rel)<0.05?'zero':f(Math.abs(rel),1)+' m/s '+(rel>0?'west':'east')],
+                   ['rule',same?'subtract the velocities, with signs':'add the velocities, with signs']]);
   }
   ['relvel-vA','relvel-vB','relvel-t'].forEach(function(id){var e=document.getElementById(id); if(e) e.oninput=draw;});
   draw();
 };
 
 /* free fall */
-LABS['freefall']=function(cv){
+/* resultant of two vectors at an angle */
+LABS['resultant']=function(cv){
   var x=cv.getContext('2d'),W=cv.width,H=cv.height;
   function draw(){
-    var t=num('freefall-t');
+    var A=num('resultant-A'), aA=num('resultant-aA'), B=num('resultant-B'), aB=num('resultant-aB');
+    var rA=aA*Math.PI/180, rB=aB*Math.PI/180;
+    var ax=A*Math.cos(rA), ay=A*Math.sin(rA), bx=B*Math.cos(rB), by=B*Math.sin(rB);
+    var rx=ax+bx, ry=ay+by, R=Math.hypot(rx,ry);
     x.clearRect(0,0,W,H); x.fillStyle='#160f03'; x.fillRect(0,0,W,H);
-    var y=0.5*G*t*t, v=G*t;
-    var maxY=0.5*G*Math.pow(6,2);
-    var px=W*0.25, top=26, bot=H-30;
-    x.strokeStyle='#f59e0b66'; x.lineWidth=2; x.beginPath(); x.moveTo(px,top); x.lineTo(px,bot); x.stroke();
-    var by=top+(bot-top)*Math.min(1,y/maxY);
-    x.fillStyle='#fbbf24'; x.beginPath(); x.arc(px,by,13,0,Math.PI*2); x.fill();
-    x.setLineDash([6,6]); x.strokeStyle='#f59e0b55'; x.beginPath(); x.moveTo(px+18,by); x.lineTo(W-30,by); x.stroke(); x.setLineDash([]);
-    txt(x,'fallen '+f(y,1)+' m',px+26,by-10,'#f6e7cd',14);
-    txt(x,'v = '+f(v,1)+' m/s',px+26,by+14,'#fbbf24',14);
-    txt(x,'t = '+f(t,1)+' s',24,H-8,'#c9b48f',13);
-    out('out-freefall-t',f(t,1)+' s');
-    rows('freefall',[['distance fallen, 0.5 g t squared',f(y,2)+' m'],
-                     ['velocity, g t',f(v,2)+' m/s'],
-                     ['time to fall 20 m',f(Math.sqrt(2*20/G),2)+' s'],
-                     ['g used',G+' m/s2, down']]);
+    var ox=Math.round(W*0.18), oy=Math.round(H*0.78);
+    var span=Math.max(A,B,R,1);
+    var u=Math.min((W*0.76)/span,(H*0.66)/span);
+    function P(px,py){ return [ox+px*u, oy-py*u]; }
+    /* grid */
+    x.strokeStyle='#f59e0b33'; x.lineWidth=1;
+    for(var i=0;i<=4;i++){ var yy=oy-(H*0.66)*i/4; x.beginPath(); x.moveTo(ox,yy); x.lineTo(W-14,yy); x.stroke(); }
+    x.strokeStyle='#f59e0b66'; x.beginPath(); x.moveTo(ox,14); x.lineTo(ox,oy); x.moveTo(ox,oy); x.lineTo(W-14,oy); x.stroke();
+    function vec(px,py,col,wid){
+      var q=P(px,py);
+      x.strokeStyle=col; x.lineWidth=wid||3; x.beginPath(); x.moveTo(ox,oy); x.lineTo(q[0],q[1]); x.stroke();
+      var ang=Math.atan2(q[1]-oy,q[0]-ox);
+      x.fillStyle=col; x.beginPath();
+      x.moveTo(q[0],q[1]);
+      x.lineTo(q[0]-11*Math.cos(ang-0.4),q[1]-11*Math.sin(ang-0.4));
+      x.lineTo(q[0]-11*Math.cos(ang+0.4),q[1]-11*Math.sin(ang+0.4));
+      x.closePath(); x.fill();
+      return q;
+    }
+    /* parallelogram */
+    var pB=P(bx,by), pR=P(rx,ry), pA=P(ax,ay);
+    x.strokeStyle='#f59e0b44'; x.setLineDash([5,5]); x.lineWidth=1.5;
+    x.beginPath(); x.moveTo(pA[0],pA[1]); x.lineTo(pR[0],pR[1]); x.moveTo(pB[0],pB[1]); x.lineTo(pR[0],pR[1]); x.stroke(); x.setLineDash([]);
+    vec(ax,ay,'#fbbf24',4); vec(bx,by,'#fde68a',4); vec(rx,ry,'#f97316',4);
+    txt(x,'A',pA[0]+6,pA[1]-6,'#fbbf24',14); txt(x,'B',pB[0]+6,pB[1]-6,'#fde68a',14);
+    txt(x,'R',pR[0]+6,pR[1]-6,'#f97316',14);
+    txt(x,'x',W-22,oy+16,'#c9b48f',13); txt(x,'y',ox-16,20,'#c9b48f',13);
+    out('out-resultant-A',A+' m'); out('out-resultant-aA',aA+' deg'); out('out-resultant-B',B+' m'); out('out-resultant-aB',aB+' deg');
+    rows('resultant',[['components of A',f(ax,1)+', '+f(ay,1)],
+                      ['components of B',f(bx,1)+', '+f(by,1)],
+                      ['resultant components',f(rx,1)+', '+f(ry,1)],
+                      ['magnitude of the resultant',f(R,2)+' m'],
+                      ['angle of the resultant',f((Math.atan2(ry,rx)*180/Math.PI+360)%360,1)+' deg'],
+                      ['check with the cosine rule',f(Math.sqrt(A*A+B*B+2*A*B*Math.cos(rA-rB)),2)+' m']]);
   }
-  var e=document.getElementById('freefall-t'); if(e) e.oninput=draw; draw();
+  ['resultant-A','resultant-aA','resultant-B','resultant-aB'].forEach(function(id){ var e=document.getElementById(id); if(e) e.oninput=draw; });
+  draw();
 };
 
 /* 2-D vector components */
@@ -259,6 +354,7 @@ LABS['vec2d']=function(cv){
 };
 
 window.ME_DASH_BUILD=build;
+var _rt=0; window.addEventListener('resize',function(){ clearTimeout(_rt); _rt=setTimeout(function(){ var h=document.getElementById('me-dash'); if(h) startLabs(h); },250); });
 document.addEventListener('DOMContentLoaded',function(){
   var host=document.getElementById('me-dash');
   if(host) build(host.dataset.lo||'me1');

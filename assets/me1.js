@@ -26,9 +26,9 @@ concepts:[
       alt:"velocity-time graph with a sloping line",
       sliders:[{k:"t2",label:"time t",min:1,max:10,step:1,value:4,unit:" s"},
                {k:"v0",label:"starting velocity",min:0,max:20,step:1,value:0,unit:" m/s"},
-               {k:"a",label:"acceleration",min:-4,max:6,step:0.5,value:2.5,unit:" m/s2"}]},
+               {k:"a",label:"acceleration",min:-4,max:6,step:0.5,value:2.5,unit:" m/s<sup>2</sup>"}]},
  quiz:[{q:"A velocity-time graph is a horizontal line at 8 m/s for 5 s. What is the displacement?",o:["40 m","13 m","1.6 m","0 m"],a:0,e:"The area is a rectangle: 8 m/s times 5 s is 40 m."},
-       {q:"A cyclist accelerates from 0 to 10 m/s in 5 s. What is the acceleration?",o:["2 m/s2","0.5 m/s2","5 m/s2","50 m/s2"],a:0,e:"a = change in velocity divided by time = 10 divided by 5 = 2 m/s2."}]},
+       {q:"A cyclist accelerates from 0 to 10 m/s in 5 s. What is the acceleration?",o:["2 m/s<sup>2</sup>","0.5 m/s<sup>2</sup>","5 m/s<sup>2</sup>","50 m/s<sup>2</sup>"],a:0,e:"a = change in velocity divided by time = 10 divided by 5 = 2 m/s<sup>2</sup>."}]},
 
 {name:"Acceleration/time graphs",
  quote:[{t:"An object whose velocity changes over a time interval is undergoing acceleration, represented by the variable a. Acceleration is a vector quantity.",src:"3- Velocity versus time.pptx, slide 9"},
@@ -36,7 +36,7 @@ concepts:[
  clar:["An acceleration-time graph shows the acceleration itself, not the velocity. The area under it between two times is the change in velocity over that interval.",
        "When the sign of the acceleration is the same as the sign of the velocity the object speeds up, and when the signs differ it slows down. A negative acceleration is not automatically a slowing down."],
  formula:"&Delta;v = area under the a-t graph",
- quiz:[{q:"An acceleration-time graph is a flat line at 2 m/s2 from 0 to 3 s. What is the change in velocity?",o:["6 m/s","1.5 m/s","2 m/s","0.67 m/s"],a:0,e:"The area of the rectangle is 2 m/s2 times 3 s = 6 m/s."}]},
+ quiz:[{q:"An acceleration-time graph is a flat line at 2 m/s<sup>2</sup> from 0 to 3 s. What is the change in velocity?",o:["6 m/s","1.5 m/s","2 m/s","0.67 m/s"],a:0,e:"The area of the rectangle is 2 m/s<sup>2</sup> times 3 s = 6 m/s."}]},
 
 {name:"Relative velocity",
  quote:[{t:"Relative velocity: is the velocity of a body at motion relative to a watcher at motion or at rest.",src:"Reference frame and relative velocity in one dimension.pptx, slide 5"},
